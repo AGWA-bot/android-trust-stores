@@ -1,0 +1,20 @@
+Source: https://dl.google.com/dl/android/aosp/shiba-cp3a.260905.009-factory-28934677.zip
+Fingerprint: google/generic_system_google/generic:17/CP3A.260905.009/16091614:user/release-keys
+Android version: 17
+Security patch: 2026-09-05
+Build date: Fri Aug 14 20:15:30 UTC 2026
+
+system:
+    etc/security/cacerts: 120 certificates
+
+system/apex/com.google.android.conscrypt.capex:
+    name: com.android.conscrypt
+    version: 371899999
+    sha256: 9925c10d5b204c245141fcd53b58f9a2e0d0d48ac6ab57e061f8317d54eb4c3b
+    cacerts: 120 certificates
+
+system/apex/com.google.android.wifi.capex:
+    name: com.android.wifi
+    version: 371899999
+    sha256: 91407afea17e8680fec7a0001b195a2164a47dd8622a416ea034828a6344507a
+    etc/security/cacerts_wfa: 3 certificates

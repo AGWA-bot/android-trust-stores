@@ -1,0 +1,28 @@
+{
+  "version": 371899999,
+  "certificates": 120,
+  "sha256": "13582eedbe04d1c1b6482f8b025560c9df62d11c2ce9019313f958fdeff65036",
+  "timestamps": {
+    "built": "2026-08-14T20:15:30Z",
+    "factory_zip_created": "2026-09-08T08:11:25Z",
+    "uploaded": "2026-09-08T16:04:00Z",
+    "listed_month": "2026-09",
+    "security_patch": "2026-09-05",
+    "first_seen": null
+  },
+  "images": [
+    {
+      "image": "shiba-cp3a.260905.009",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-cp3a.260905.009-factory-28934677.zip",
+      "description": "17.0.0 (CP3A.260905.009, Sep 2026)",
+      "timestamps": {
+        "built": "2026-08-14T20:15:30Z",
+        "factory_zip_created": "2026-09-08T08:11:25Z",
+        "uploaded": "2026-09-08T16:04:00Z",
+        "listed_month": "2026-09",
+        "security_patch": "2026-09-05",
+        "first_seen": null
+      }
+    }
+  ]
+}
