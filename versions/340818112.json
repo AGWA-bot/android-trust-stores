@@ -38,6 +38,19 @@
       }
     },
     {
+      "image": "shiba-ud1a.231105.004",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-ud1a.231105.004-factory-0b858d98.zip",
+      "description": "14.0.0 (UD1A.231105.004, Nov 2023)",
+      "timestamps": {
+        "built": "2023-10-26T19:52:54Z",
+        "factory_zip_created": "2023-10-27T16:29:49Z",
+        "uploaded": "2023-10-28T02:38:10Z",
+        "listed_month": "2023-11",
+        "security_patch": "2023-11-05",
+        "first_seen": null
+      }
+    },
+    {
       "image": "shiba-uq1a.231205.015",
       "source": "https://dl.google.com/dl/android/aosp/shiba-uq1a.231205.015-factory-ac56e72d.zip",
       "description": "14.0.0 (UQ1A.231205.015, Dec 2023)",
