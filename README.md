@@ -39,12 +39,12 @@ Each certificate file is named by the hash of its subject, as on the device.
 `system.img` (about 5% of the archive) is downloaded. The filesystem images
 are read with `debugfs` and `fsck.erofs`, without mounting anything:
 
-    sudo apt-get install android-sdk-libsparse-utils    # plus erofs-utils
+    sudo apt-get install erofs-utils android-sdk-libsparse-utils
     ./factory.sh https://dl.google.com/dl/android/aosp/<device>-<build>-factory-<hash>.zip
 
-erofs-utils must be version 1.9 or so: the 1.7.1 in Ubuntu 24.04 silently
-truncates files when extracting the Pixel 11's system image. The workflow
-builds it from source.
+This needs Ubuntu 26.04 or an equally recent erofs-utils: the 1.7.1 in
+Ubuntu 24.04 silently truncates files when extracting the Pixel 11's system
+image.
 
 This has been run on images from Android 8.1 (Nexus 6P) to Android 17
 (Pixel 11). Older images also have `cacerts_google` and `cacerts_wfa`

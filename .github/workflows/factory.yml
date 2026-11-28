@@ -13,25 +13,17 @@ permissions:
   contents: write
 jobs:
   extract:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install tools
         run: |
+          # erofs-utils must be newer than the 1.7.1 in Ubuntu 24.04, which
+          # silently truncates files when extracting the Pixel 11's system
+          # image.
           sudo apt-get update -q
-          sudo apt-get install -y -q android-sdk-libsparse-utils \
-            autoconf automake libtool pkg-config liblz4-dev liblzma-dev \
-            libzstd-dev zlib1g-dev uuid-dev
-          # Ubuntu's erofs-utils (1.7.1) silently truncates files when
-          # extracting the Pixel 11's system image, so build a current one.
-          git clone -q https://github.com/erofs/erofs-utils "$RUNNER_TEMP/erofs-utils"
-          cd "$RUNNER_TEMP/erofs-utils"
-          git checkout -q f36cadb5c563995ab3aa8572a60ed6b721b9557d  # v1.9.4
-          ./autogen.sh >/dev/null
-          ./configure --disable-fuse --without-selinux >/dev/null
-          make -j"$(nproc)" >/dev/null
-          sudo make install >/dev/null
+          sudo apt-get install -y -q erofs-utils android-sdk-libsparse-utils
           fsck.erofs -V
       - name: Find the factory image
         id: find
