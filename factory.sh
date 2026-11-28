@@ -1,0 +1,83 @@
+#!/bin/bash
+# Pull the root certificate stores out of a Pixel factory image.
+#
+# Only system.img is downloaded from the factory image zip. The certificates
+# are in two places in it: /system/etc/security/cacerts, and (from Android 14)
+# inside the Conscrypt APEX in /system/apex. Other APEXes that carry a
+# certificate directory are collected too.
+#
+# usage: factory.sh FACTORY_IMAGE_URL
+set -euo pipefail
+
+URL=$1
+HERE=$(cd "$(dirname "$0")" && pwd)
+WORK=${RUNNER_TEMP:-/tmp}/factory-work
+. "$HERE/lib.sh"
+
+zip_name=$(basename "$URL")
+label=${zip_name%%-factory-*}
+if [ "$label" = "$zip_name" ]; then
+    echo "$zip_name does not look like a factory image" >&2
+    exit 1
+fi
+OUT=$HERE/factory/$label
+echo "Factory image: $zip_name -> $OUT"
+
+rm -rf "$WORK"
+mkdir -p "$WORK"
+IMG=$WORK/system.img
+python3 "$HERE/remotezip.py" "$URL" 'image-*.zip!system.img' -o "$IMG"
+fs_prepare "$IMG"
+
+# Images of devices that boot with system-as-root have the system partition's
+# files under /system. Older ones have them at the top.
+SYS=/system
+[ -n "$(fs_ls "$IMG" /system/etc/security/)" ] || SYS=
+
+rm -rf "$OUT"
+mkdir -p "$OUT"
+
+fs_copy "$IMG" "$SYS/build.prop" "$WORK"
+prop() {
+    grep -m1 "^$1=" "$WORK/build.prop" | cut -d= -f2- || true
+}
+
+{
+    echo "Source: $URL"
+    fingerprint=$(prop ro.system.build.fingerprint)
+    echo "Fingerprint: ${fingerprint:-$(prop ro.build.fingerprint)}"
+    echo "Android version: $(prop ro.build.version.release)"
+    echo "Security patch: $(prop ro.build.version.security_patch)"
+    echo "Build date: $(prop ro.build.date)"
+    echo
+    echo "system:"
+    for path in $(fs_copy_cacerts "$IMG" "$SYS" "$OUT/system"); do
+        echo "    $path: $(count_certs "$OUT/system/$path") certificates"
+    done
+} >"$OUT/info.txt"
+
+if [ -n "$(fs_ls "$IMG" "$SYS/apex/")" ]; then
+    fs_copy "$IMG" "$SYS/apex" "$WORK"
+    for apex in "$WORK"/apex/*apex; do
+        apex_unpack "$apex" "$WORK/unpacked" || continue
+        read -r name version < <(apex_manifest "$WORK/unpacked")
+        file=$(basename "$apex")
+        dest=$OUT/apex/${file%.*}
+        paths=$(fs_copy_cacerts "$WORK/unpacked/apex_payload.img" "" "$dest")
+        [ -n "$paths" ] || continue
+        {
+            echo
+            echo "system/apex/$file:"
+            echo "    name: $name"
+            echo "    version: $version"
+            echo "    sha256: $(sha256sum "$apex" | cut -d' ' -f1)"
+            for path in $paths; do
+                echo "    $path: $(count_certs "$dest/$path") certificates"
+            done
+        } >>"$OUT/info.txt"
+    done
+fi
+
+rm -rf "$WORK"
+echo
+cat "$OUT/info.txt"

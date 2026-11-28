@@ -1,0 +1,33 @@
+# android-trust-stores
+
+Android's root certificate trust stores, collected by a GitHub Actions
+workflow.
+
+## From Pixel factory images (`factory/`)
+
+The `extract-factory-image` workflow takes a device codename (or the URL of a
+specific image from <https://developers.google.com/android/images>), fetches
+`system.img` out of the factory image, and commits the certificate
+directories it finds under `factory/<device>-<build>/`:
+
+    info.txt                        build details, APEX versions, counts
+    system/etc/security/cacerts/    the system partition's root store
+    apex/<apex file>/cacerts/       the root store in the Conscrypt APEX
+    apex/<apex file>/...            certificate directories in other APEXes
+
+Since Android 14 the roots that apps actually use come from the Conscrypt
+APEX, which is updated separately from the system image; the copy collected
+here is the one preinstalled in the image. The Wi-Fi APEX carries the Wi-Fi
+Alliance roots (`cacerts_wfa`) used for Passpoint.
+
+Each certificate file is named by the hash of its subject, as on the device.
+
+`remotezip.py` reads the factory image with HTTP range requests, so only
+`system.img` (about 5% of the archive) is downloaded. The filesystem images
+are read with `debugfs` and `fsck.erofs`, without mounting anything:
+
+    sudo apt-get install erofs-utils android-sdk-libsparse-utils
+    ./factory.sh https://dl.google.com/dl/android/aosp/<device>-<build>-factory-<hash>.zip
+
+Factory images from before Android 8 or so are packaged differently and are
+not supported.
