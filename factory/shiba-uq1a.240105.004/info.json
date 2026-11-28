@@ -1,0 +1,16 @@
+{
+  "image": "shiba-uq1a.240105.004",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-uq1a.240105.004-factory-9afb0b07.zip",
+  "description": "14.0.0 (UQ1A.240105.004, Jan 2024)",
+  "fingerprint": "google/shiba/shiba:14/UQ1A.240105.004/11206848:user/release-keys",
+  "android_version": "14",
+  "timestamps": {
+    "built": "2023-12-12T05:22:26Z",
+    "factory_zip_created": "2023-12-26T05:39:44Z",
+    "uploaded": "2023-12-26T13:51:46Z",
+    "listed_month": "2024-01",
+    "security_patch": "2024-01-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 340818112
+}
