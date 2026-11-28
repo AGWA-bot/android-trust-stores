@@ -2,6 +2,27 @@
   "version": 373040320,
   "certificates": 120,
   "sha256": "13582eedbe04d1c1b6482f8b025560c9df62d11c2ce9019313f958fdeff65036",
-  "timestamps": {},
-  "images": []
+  "timestamps": {
+    "built": "2026-10-13T00:15:17Z",
+    "factory_zip_created": "2026-10-31T07:44:03Z",
+    "uploaded": "2026-11-02T05:38:00Z",
+    "listed_month": "2026-11",
+    "security_patch": "2026-11-05",
+    "first_seen": null
+  },
+  "images": [
+    {
+      "image": "frankel-cp4a.261105.040.a1",
+      "source": "https://dl.google.com/dl/android/aosp/frankel-cp4a.261105.040.a1-factory-d7821c4c.zip",
+      "description": "17.0.0 (CP4A.261105.040.A1, Nov 2026)",
+      "timestamps": {
+        "built": "2026-10-13T00:15:17Z",
+        "factory_zip_created": "2026-10-31T07:44:03Z",
+        "uploaded": "2026-11-02T05:38:00Z",
+        "listed_month": "2026-11",
+        "security_patch": "2026-11-05",
+        "first_seen": null
+      }
+    }
+  ]
 }
