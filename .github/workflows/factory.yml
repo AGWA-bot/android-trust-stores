@@ -6,7 +6,7 @@ on:
     inputs:
       device:
         description: Device codename; its newest factory image is used
-        default: frankel
+        default: cubs
       url:
         description: Factory image URL (overrides the device)
 permissions:
