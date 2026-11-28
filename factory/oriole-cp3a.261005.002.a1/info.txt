@@ -1,0 +1,20 @@
+Source: https://dl.google.com/dl/android/aosp/oriole-cp3a.261005.002.a1-factory-1257b58e.zip
+Fingerprint: google/generic_system_google/generic:17/CP3A.261005.002.A1/16269273:user/release-keys
+Android version: 17
+Security patch: 2026-10-05
+Build date: Sat Sep  5 02:39:28 UTC 2026
+
+system:
+    etc/security/cacerts: 120 certificates
+
+system/apex/com.google.android.conscrypt.apex:
+    name: com.android.conscrypt
+    version: 372038200
+    sha256: 5071053a9de66ea7fb1338b2a23268077ba1473f8b7b0ec0e8ae206ac891127b
+    cacerts: 120 certificates
+
+system/apex/com.google.android.wifi.apex:
+    name: com.android.wifi
+    version: 372038600
+    sha256: e437099e03f752fb644b9bad9f495c84214a4b48f23dd966ed5c90337d398af5
+    etc/security/cacerts_wfa: 3 certificates
