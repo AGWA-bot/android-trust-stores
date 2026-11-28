@@ -1,7 +1,9 @@
 # Extracts the root certificate stores from a Pixel factory image and commits
-# them.
+# them. Runs daily for the newest Pixel, and by hand for any device or image.
 name: extract-factory-image
 on:
+  schedule:
+    - cron: "17 6 * * *"
   workflow_dispatch:
     inputs:
       device:
@@ -9,6 +11,10 @@ on:
         default: cubs
       url:
         description: Factory image URL (overrides the device)
+      force:
+        description: Extract again even if this image has been collected
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -17,19 +23,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Install tools
-        run: |
-          # erofs-utils must be newer than the 1.7.1 in Ubuntu 24.04, which
-          # silently truncates files when extracting the Pixel 11's system
-          # image.
-          sudo apt-get update -q
-          sudo apt-get install -y -q erofs-utils android-sdk-libsparse-utils
-          fsck.erofs -V
       - name: Find the factory image
         id: find
         env:
-          DEVICE: ${{ inputs.device }}
+          # Scheduled runs have no inputs.
+          DEVICE: ${{ inputs.device || 'cubs' }}
           URL: ${{ inputs.url }}
+          FORCE: ${{ inputs.force }}
         run: |
           if [ -z "$URL" ]; then
             # The cookie acknowledges the terms shown in front of the list.
@@ -43,25 +43,46 @@ jobs:
             exit 1
           fi
           echo "$URL"
+          label=$(basename "$URL")
+          label=${label%%-factory-*}
           echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "label=$label" >> "$GITHUB_OUTPUT"
+          # Downloading and unpacking the image is nearly all of the work, so
+          # do not repeat it for an image that is already here.
+          if [ -f "factory/$label/info.txt" ] && [ "$FORCE" != true ]; then
+            echo "$label has already been collected"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install tools
+        if: steps.find.outputs.skip != 'true'
+        run: |
+          # erofs-utils must be newer than the 1.7.1 in Ubuntu 24.04, which
+          # silently truncates files when extracting the Pixel 11's system
+          # image.
+          sudo apt-get update -q
+          sudo apt-get install -y -q erofs-utils android-sdk-libsparse-utils
+          fsck.erofs -V
       - name: Extract trust stores
+        if: steps.find.outputs.skip != 'true'
         env:
           URL: ${{ steps.find.outputs.url }}
         run: ./factory.sh "$URL"
       - name: Commit
         env:
-          URL: ${{ steps.find.outputs.url }}
+          LABEL: ${{ steps.find.outputs.label }}
         run: |
           git config user.name "AGWA-bot"
           git config user.email "326252740+AGWA-bot@users.noreply.github.com"
           mkdir -p versions
           git add -A factory versions
           if git diff --cached --quiet; then
-            echo "Nothing new to commit"
-            exit 0
+            # An empty commit, so that the repository stays active: GitHub
+            # turns off scheduled workflows in a repository after 60 days
+            # without activity.
+            git commit -q --allow-empty -m "Nothing new from $LABEL"
+          else
+            git commit -q -m "Add trust stores from $LABEL"
           fi
-          label=$(basename "$URL")
-          git commit -q -m "Add trust stores from ${label%%-factory-*}"
           # Other runs may push at the same time. Rebase onto their work,
           # keeping a bundle that is already there over this run's, and work
           # out the latest version again from the bundles now present.

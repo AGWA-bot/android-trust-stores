@@ -8,7 +8,11 @@ workflow.
 The `extract-factory-image` workflow takes a device codename (or the URL of a
 specific image from <https://developers.google.com/android/images>), fetches
 `system.img` out of the factory image, and commits the certificate
-directories it finds under `factory/<device>-<build>/`:
+directories it finds under `factory/<device>-<build>/`. It runs every day for
+the newest image of the Pixel 11 (`cubs`), and can be run by hand for others.
+An image that has been collected before is not downloaded again; the run then
+makes an empty commit, which keeps GitHub from turning the schedule off for
+inactivity.
 
     info.txt                        build details, APEX versions, counts
     system/etc/security/cacerts/    the system partition's root store
