@@ -23,6 +23,19 @@
         "security_patch": "2024-10-05",
         "first_seen": null
       }
+    },
+    {
+      "image": "shiba-ap3a.241105.007",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-ap3a.241105.007-factory-b9adba79.zip",
+      "description": "15.0.0 (AP3A.241105.007, Nov 2024)",
+      "timestamps": {
+        "built": "2024-10-08T17:11:04Z",
+        "factory_zip_created": "2024-10-25T06:10:28Z",
+        "uploaded": "2024-10-25T14:51:25Z",
+        "listed_month": "2024-11",
+        "security_patch": "2024-11-05",
+        "first_seen": null
+      }
     }
   ]
 }
