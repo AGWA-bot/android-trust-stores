@@ -59,6 +59,8 @@ prop() {
 if [ -n "$(fs_ls "$IMG" "$SYS/apex/")" ]; then
     fs_copy "$IMG" "$SYS/apex" "$WORK"
     for apex in "$WORK"/apex/*apex; do
+        # Android 10 images can have unpacked APEX directories instead.
+        [ -f "$apex" ] || continue
         apex_unpack "$apex" "$WORK/unpacked" || continue
         read -r name version < <(apex_manifest "$WORK/unpacked")
         file=$(basename "$apex")

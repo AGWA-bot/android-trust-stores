@@ -29,5 +29,6 @@ are read with `debugfs` and `fsck.erofs`, without mounting anything:
     sudo apt-get install erofs-utils android-sdk-libsparse-utils
     ./factory.sh https://dl.google.com/dl/android/aosp/<device>-<build>-factory-<hash>.zip
 
-Factory images from before Android 8 or so are packaged differently and are
-not supported.
+This has been run on images from Android 8.1 (Nexus 6P) to Android 17
+(Pixel 10). Older images also have `cacerts_google` and `cacerts_wfa`
+directories on the system partition, which are collected as well.
