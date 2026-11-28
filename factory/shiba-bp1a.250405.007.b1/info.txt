@@ -1,0 +1,20 @@
+Source: https://dl.google.com/dl/android/aosp/shiba-bp1a.250405.007.b1-factory-e3f1e44d.zip
+Fingerprint: google/shiba/shiba:15/BP1A.250405.007.B1/13240308:user/release-keys
+Android version: 15
+Security patch: 2025-04-05
+Build date: Wed Mar 19 17:59:40 UTC 2025
+
+system:
+    etc/security/cacerts: 145 certificates
+
+system/apex/com.google.android.conscrypt.apex:
+    name: com.android.conscrypt
+    version: 351110000
+    sha256: 33006a3e504217a1d3e0bc4d11eb93c6e098ca5a30dd748df3a5f419666c862e
+    cacerts: 145 certificates
+
+system/apex/com.google.android.wifi.apex:
+    name: com.android.wifi
+    version: 351110060
+    sha256: dc68483946f991bce23bf72db757bea3eac89df002580565de229a78aed223f8
+    etc/security/cacerts_wfa: 3 certificates

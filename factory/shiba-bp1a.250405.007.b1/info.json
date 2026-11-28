@@ -1,0 +1,16 @@
+{
+  "image": "shiba-bp1a.250405.007.b1",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-bp1a.250405.007.b1-factory-e3f1e44d.zip",
+  "description": "15.0.0 (BP1A.250405.007.B1, Apr 2025)",
+  "fingerprint": "google/shiba/shiba:15/BP1A.250405.007.B1/13240308:user/release-keys",
+  "android_version": "15",
+  "timestamps": {
+    "built": "2025-03-19T17:59:40Z",
+    "factory_zip_created": "2025-03-21T22:43:10Z",
+    "uploaded": "2025-03-23T17:42:22Z",
+    "listed_month": "2025-04",
+    "security_patch": "2025-04-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 351110000
+}
