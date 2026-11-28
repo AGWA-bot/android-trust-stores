@@ -38,6 +38,19 @@
       }
     },
     {
+      "image": "shiba-ap2a.240605.024",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-ap2a.240605.024-factory-929fd327.zip",
+      "description": "14.0.0 (AP2A.240605.024, Jun 2024)",
+      "timestamps": {
+        "built": "2024-05-18T07:10:12Z",
+        "factory_zip_created": "2024-06-03T19:58:32Z",
+        "uploaded": "2024-06-03T20:31:00Z",
+        "listed_month": "2024-06",
+        "security_patch": "2024-06-05",
+        "first_seen": null
+      }
+    },
+    {
       "image": "shiba-ap2a.240705.005",
       "source": "https://dl.google.com/dl/android/aosp/shiba-ap2a.240705.005-factory-461aa7c8.zip",
       "description": "14.0.0 (AP2A.240705.005, Jul 2024)",
