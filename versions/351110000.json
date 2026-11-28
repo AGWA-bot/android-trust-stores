@@ -23,6 +23,19 @@
         "security_patch": "2025-03-05",
         "first_seen": null
       }
+    },
+    {
+      "image": "shiba-bp1a.250505.005.b1",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-bp1a.250505.005.b1-factory-afdf8d90.zip",
+      "description": "15.0.0 (BP1A.250505.005.B1, May 2025)",
+      "timestamps": {
+        "built": "2025-03-26T23:12:07Z",
+        "factory_zip_created": "2025-04-22T01:11:30Z",
+        "uploaded": "2025-04-22T21:15:00Z",
+        "listed_month": "2025-05",
+        "security_patch": "2025-05-05",
+        "first_seen": null
+      }
     }
   ]
 }
