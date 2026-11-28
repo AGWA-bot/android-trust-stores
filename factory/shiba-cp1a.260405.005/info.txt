@@ -1,0 +1,20 @@
+Source: https://dl.google.com/dl/android/aosp/shiba-cp1a.260405.005-factory-f88d5199.zip
+Fingerprint: google/shiba/shiba:16/CP1A.260405.005/15001963:user/release-keys
+Android version: 16
+Security patch: 2026-04-05
+Build date: Tue Mar 10 07:21:31 UTC 2026
+
+system:
+    etc/security/cacerts: 145 certificates
+
+system/apex/com.google.android.conscrypt.apex:
+    name: com.android.conscrypt
+    version: 361153320
+    sha256: 0e550ab507cc942e1a4070ae1d7a6c5a57174eff422edc546890369050b82dff
+    cacerts: 143 certificates
+
+system/apex/com.google.android.wifi.apex:
+    name: com.android.wifi
+    version: 361153320
+    sha256: 48e8c5532dd4eda980107aab0a660bdf0358e8a00be87a9356a6c08cc3d04ec9
+    etc/security/cacerts_wfa: 3 certificates
