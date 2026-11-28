@@ -1,0 +1,20 @@
+Source: https://dl.google.com/dl/android/aosp/shiba-bp2a.250605.031.a2-factory-4453bca2.zip
+Fingerprint: google/shiba/shiba:16/BP2A.250605.031.A2/13578606:user/release-keys
+Android version: 16
+Security patch: 2025-06-05
+Build date: Fri May 30 20:07:28 UTC 2025
+
+system:
+    etc/security/cacerts: 149 certificates
+
+system/apex/com.google.android.conscrypt.apex:
+    name: com.android.conscrypt
+    version: 360526000
+    sha256: 5677f78d751b2cdb973e081aec3c5a3702bbb3612914c1f4e3b09e982bb69b74
+    cacerts: 149 certificates
+
+system/apex/com.google.android.wifi.apex:
+    name: com.android.wifi
+    version: 360526740
+    sha256: c967f408965143ee3318a8821871042081f975b94770b411f187054d1fb6e50d
+    etc/security/cacerts_wfa: 3 certificates

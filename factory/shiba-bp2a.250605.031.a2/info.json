@@ -1,0 +1,16 @@
+{
+  "image": "shiba-bp2a.250605.031.a2",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-bp2a.250605.031.a2-factory-4453bca2.zip",
+  "description": "16.0.0 (BP2A.250605.031.A2, Jun 2025)",
+  "fingerprint": "google/shiba/shiba:16/BP2A.250605.031.A2/13578606:user/release-keys",
+  "android_version": "16",
+  "timestamps": {
+    "built": "2025-05-30T20:07:28Z",
+    "factory_zip_created": "2025-06-03T19:41:53Z",
+    "uploaded": "2025-06-04T00:42:07Z",
+    "listed_month": "2025-06",
+    "security_patch": "2025-06-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 360526000
+}
