@@ -32,6 +32,11 @@ file named after the APEX's version code:
     versions/<APEX version>.pem     the roots shipped in that Conscrypt version
     versions/latest.txt             the highest version collected so far
 
+They are published with GitHub Pages:
+
+    base=https://agwa-bot.github.io/android-trust-stores/versions
+    curl -fsS -o roots.pem "$base/$(curl -fsS "$base/latest.txt").pem"
+
 A bundle is written the first time a version is seen and not touched again.
 Version codes increase with each Conscrypt release, but a new version does
 not necessarily have different roots. Images older than Android 14 have no
