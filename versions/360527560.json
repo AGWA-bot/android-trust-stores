@@ -36,6 +36,19 @@
         "security_patch": "2025-10-05",
         "first_seen": null
       }
+    },
+    {
+      "image": "shiba-bp3a.251105.015",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-bp3a.251105.015-factory-2b9f81fe.zip",
+      "description": "16.0.0 (BP3A.251105.015, Nov 2025)",
+      "timestamps": {
+        "built": "2025-10-27T22:09:55Z",
+        "factory_zip_created": "2025-10-31T00:04:50Z",
+        "uploaded": "2025-10-31T18:42:00Z",
+        "listed_month": "2025-11",
+        "security_patch": "2025-11-05",
+        "first_seen": null
+      }
     }
   ]
 }
