@@ -88,6 +88,19 @@
         "security_patch": "2024-08-05",
         "first_seen": null
       }
+    },
+    {
+      "image": "shiba-ap2a.240905.003",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-ap2a.240905.003-factory-e3f78b31.zip",
+      "description": "14.0.0 (AP2A.240905.003, Sep 2024)",
+      "timestamps": {
+        "built": "2024-08-15T01:06:46Z",
+        "factory_zip_created": "2024-08-26T19:09:41Z",
+        "uploaded": "2024-08-26T22:23:44Z",
+        "listed_month": "2024-09",
+        "security_patch": "2024-09-05",
+        "first_seen": null
+      }
     }
   ]
 }
