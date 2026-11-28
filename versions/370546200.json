@@ -1,0 +1,28 @@
+{
+  "version": 370546200,
+  "certificates": 145,
+  "sha256": "0795fd0405e2141445fd6aafaa1d45e9180462858608bdb54f038c42a20a6037",
+  "timestamps": {
+    "built": "2026-05-15T22:40:50Z",
+    "factory_zip_created": "2026-06-04T21:56:15Z",
+    "uploaded": "2026-06-04T23:37:32Z",
+    "listed_month": "2026-06",
+    "security_patch": "2026-06-05",
+    "first_seen": null
+  },
+  "images": [
+    {
+      "image": "shiba-cp2a.260605.012",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-cp2a.260605.012-factory-ada9841e.zip",
+      "description": "17.0.0 (CP2A.260605.012, Jun 2026)",
+      "timestamps": {
+        "built": "2026-05-15T22:40:50Z",
+        "factory_zip_created": "2026-06-04T21:56:15Z",
+        "uploaded": "2026-06-04T23:37:32Z",
+        "listed_month": "2026-06",
+        "security_patch": "2026-06-05",
+        "first_seen": null
+      }
+    }
+  ]
+}

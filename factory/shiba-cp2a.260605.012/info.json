@@ -1,0 +1,16 @@
+{
+  "image": "shiba-cp2a.260605.012",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-cp2a.260605.012-factory-ada9841e.zip",
+  "description": "17.0.0 (CP2A.260605.012, Jun 2026)",
+  "fingerprint": "google/generic_system_google/generic:17/CP2A.260605.012/15430684:user/release-keys",
+  "android_version": "17",
+  "timestamps": {
+    "built": "2026-05-15T22:40:50Z",
+    "factory_zip_created": "2026-06-04T21:56:15Z",
+    "uploaded": "2026-06-04T23:37:32Z",
+    "listed_month": "2026-06",
+    "security_patch": "2026-06-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 370546200
+}
