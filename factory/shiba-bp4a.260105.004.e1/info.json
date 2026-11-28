@@ -1,0 +1,16 @@
+{
+  "image": "shiba-bp4a.260105.004.e1",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-bp4a.260105.004.e1-factory-c7cb1ddd.zip",
+  "description": "16.0.0 (BP4A.260105.004.E1, Jan 2026)",
+  "fingerprint": "google/shiba/shiba:16/BP4A.260105.004.E1/14587043:user/release-keys",
+  "android_version": "16",
+  "timestamps": {
+    "built": "2025-12-13T05:59:31Z",
+    "factory_zip_created": "2025-12-19T22:14:55Z",
+    "uploaded": "2025-12-26T23:25:00Z",
+    "listed_month": "2026-01",
+    "security_patch": "2026-01-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 361153320
+}
