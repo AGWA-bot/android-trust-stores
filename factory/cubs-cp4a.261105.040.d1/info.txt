@@ -6,3 +6,15 @@ Build date: Tue Oct 27 02:46:35 UTC 2026
 
 system:
     etc/security/cacerts: 120 certificates
+
+system/apex/com.google.android.conscrypt.apex:
+    name: com.android.conscrypt
+    version: 373040320
+    sha256: 0d211fec0d2daa228def0c8dbb190d1b9ae2749964a10635e8fbe74f898a34c4
+    cacerts: 120 certificates
+
+system/apex/com.google.android.wifi.apex:
+    name: com.android.wifi
+    version: 373040320
+    sha256: 1bce71826a858f3f37fc3e5624174faf23c6334225539e69272a1ec8f26ac2fa
+    etc/security/cacerts_wfa: 3 certificates
