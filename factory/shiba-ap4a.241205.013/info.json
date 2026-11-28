@@ -1,0 +1,16 @@
+{
+  "image": "shiba-ap4a.241205.013",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-ap4a.241205.013-factory-66f111e2.zip",
+  "description": "15.0.0 (AP4A.241205.013, Dec 2024)",
+  "fingerprint": "google/shiba/shiba:15/AP4A.241205.013/12621605:user/release-keys",
+  "android_version": "15",
+  "timestamps": {
+    "built": "2024-11-07T16:16:20Z",
+    "factory_zip_created": "2024-11-26T12:11:40Z",
+    "uploaded": "2024-11-27T05:02:00Z",
+    "listed_month": "2024-12",
+    "security_patch": "2024-12-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 350820420
+}
