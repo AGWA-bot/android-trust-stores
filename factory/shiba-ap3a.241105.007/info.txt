@@ -1,0 +1,20 @@
+Source: https://dl.google.com/dl/android/aosp/shiba-ap3a.241105.007-factory-b9adba79.zip
+Fingerprint: google/shiba/shiba:15/AP3A.241105.007/12470370:user/release-keys
+Android version: 15
+Security patch: 2024-11-05
+Build date: Tue Oct  8 17:11:04 UTC 2024
+
+system:
+    etc/security/cacerts: 145 certificates
+
+system/apex/com.google.android.conscrypt.apex:
+    name: com.android.conscrypt
+    version: 350820380
+    sha256: 8687a7aa8ea4a71b7b2c2017141be2101d0232897c4dd475cc8ff1587cd3998f
+    cacerts: 145 certificates
+
+system/apex/com.google.android.wifi.apex:
+    name: com.android.wifi
+    version: 350820380
+    sha256: f45a4ff754d14ab2eb5fcde7c517a5f7f53fa1b2dac927ffb41abad7c359c74a
+    etc/security/cacerts_wfa: 3 certificates
