@@ -1,0 +1,10 @@
+Source: https://dl.google.com/dl/android/aosp/sailfish-qp1a.191005.007.a3-factory-d4552659.zip
+Fingerprint: google/sailfish/sailfish:10/QP1A.191005.007.A3/5972272:user/release-keys
+Android version: 10
+Security patch: 2019-10-06
+Build date: Mon Oct 28 23:33:13 UTC 2019
+
+system:
+    etc/security/cacerts: 138 certificates
+    etc/security/cacerts_google: 59 certificates
+    etc/security/cacerts_wfa: 3 certificates
