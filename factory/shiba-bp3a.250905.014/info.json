@@ -1,0 +1,16 @@
+{
+  "image": "shiba-bp3a.250905.014",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-bp3a.250905.014-factory-f927be20.zip",
+  "description": "16.0.0 (BP3A.250905.014, Sep 2025)",
+  "fingerprint": "google/shiba/shiba:16/BP3A.250905.014/13873947:user/release-keys",
+  "android_version": "16",
+  "timestamps": {
+    "built": "2025-08-02T01:38:20Z",
+    "factory_zip_created": "2025-08-25T23:54:21Z",
+    "uploaded": "2025-08-26T21:29:00Z",
+    "listed_month": "2025-09",
+    "security_patch": "2025-09-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 360527560
+}

@@ -1,0 +1,28 @@
+{
+  "version": 360527560,
+  "certificates": 149,
+  "sha256": "e5800ec5bfb94f7c4dc138886e2a27c3aa3f9f5c81299f7229c71250d35d1fb1",
+  "timestamps": {
+    "built": "2025-08-02T01:38:20Z",
+    "factory_zip_created": "2025-08-25T23:54:21Z",
+    "uploaded": "2025-08-26T21:29:00Z",
+    "listed_month": "2025-09",
+    "security_patch": "2025-09-05",
+    "first_seen": null
+  },
+  "images": [
+    {
+      "image": "shiba-bp3a.250905.014",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-bp3a.250905.014-factory-f927be20.zip",
+      "description": "16.0.0 (BP3A.250905.014, Sep 2025)",
+      "timestamps": {
+        "built": "2025-08-02T01:38:20Z",
+        "factory_zip_created": "2025-08-25T23:54:21Z",
+        "uploaded": "2025-08-26T21:29:00Z",
+        "listed_month": "2025-09",
+        "security_patch": "2025-09-05",
+        "first_seen": null
+      }
+    }
+  ]
+}
