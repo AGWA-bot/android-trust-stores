@@ -3,14 +3,27 @@
   "certificates": 143,
   "sha256": "1bd09255e43c9c7c13e1e5c516fa18f7ff741db666c369bc99b6523d45c636e1",
   "timestamps": {
-    "built": "2025-12-13T05:59:31Z",
-    "factory_zip_created": "2025-12-19T22:14:55Z",
-    "uploaded": "2025-12-26T23:25:00Z",
-    "listed_month": "2026-01",
-    "security_patch": "2026-01-05",
+    "built": "2025-11-07T12:39:54Z",
+    "factory_zip_created": "2025-11-20T06:24:56Z",
+    "uploaded": "2025-11-20T18:48:35Z",
+    "listed_month": "2025-12",
+    "security_patch": "2025-12-05",
     "first_seen": null
   },
   "images": [
+    {
+      "image": "shiba-bp4a.251205.006",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-bp4a.251205.006-factory-b4b212fa.zip",
+      "description": "16.0.0 (BP4A.251205.006, Dec 2025)",
+      "timestamps": {
+        "built": "2025-11-07T12:39:54Z",
+        "factory_zip_created": "2025-11-20T06:24:56Z",
+        "uploaded": "2025-11-20T18:48:35Z",
+        "listed_month": "2025-12",
+        "security_patch": "2025-12-05",
+        "first_seen": null
+      }
+    },
     {
       "image": "shiba-bp4a.260105.004.e1",
       "source": "https://dl.google.com/dl/android/aosp/shiba-bp4a.260105.004.e1-factory-c7cb1ddd.zip",
