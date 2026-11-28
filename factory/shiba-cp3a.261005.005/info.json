@@ -1,0 +1,16 @@
+{
+  "image": "shiba-cp3a.261005.005",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-cp3a.261005.005-factory-4657297d.zip",
+  "description": "17.0.0 (CP3A.261005.005, Oct 2026)",
+  "fingerprint": "google/generic_system_google/generic:17/CP3A.261005.005/16271449:user/release-keys",
+  "android_version": "17",
+  "timestamps": {
+    "built": "2026-09-05T16:48:07Z",
+    "factory_zip_created": "2026-09-29T21:05:43Z",
+    "uploaded": "2026-09-29T23:23:23Z",
+    "listed_month": "2026-10",
+    "security_patch": "2026-10-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 372038200
+}
