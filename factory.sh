@@ -6,8 +6,13 @@
 # inside the Conscrypt APEX in /system/apex. Other APEXes that carry a
 # certificate directory are collected too.
 #
+# The Conscrypt APEX's certificates are also bundled into
+# versions/<APEX version>.pem, and versions/latest.txt names the highest
+# version seen.
+#
 # usage: factory.sh FACTORY_IMAGE_URL
 set -euo pipefail
+export LC_ALL=C
 
 URL=$1
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -56,6 +61,26 @@ prop() {
     done
 } >"$OUT/info.txt"
 
+# bundle DIR VERSION: writes the certificates in DIR to versions/VERSION.pem,
+# unless that version has been bundled before, and updates versions/latest.txt.
+bundle() {
+    local dir=$1 version=$2 versions=$HERE/versions file latest
+    mkdir -p "$versions"
+    # Only the certificates: the files also have a text dump of each one.
+    for file in "$dir"/*; do
+        sed -n '/^-----BEGIN CERTIFICATE-----/,/^-----END CERTIFICATE-----/p' "$file"
+    done >"$WORK/bundle.pem"
+    if [ ! -e "$versions/$version.pem" ]; then
+        cp "$WORK/bundle.pem" "$versions/$version.pem"
+    elif ! cmp -s "$WORK/bundle.pem" "$versions/$version.pem"; then
+        echo "warning: this image's certificates differ from versions/$version.pem, which is left as it is" >&2
+    fi
+    latest=$(cat "$versions/latest.txt" 2>/dev/null || echo 0)
+    if [ "$version" -gt "$latest" ]; then
+        echo "$version" >"$versions/latest.txt"
+    fi
+}
+
 if [ -n "$(fs_ls "$IMG" "$SYS/apex/")" ]; then
     fs_copy "$IMG" "$SYS/apex" "$WORK"
     for apex in "$WORK"/apex/*apex; do
@@ -77,6 +102,9 @@ if [ -n "$(fs_ls "$IMG" "$SYS/apex/")" ]; then
                 echo "    $path: $(count_certs "$dest/$path") certificates"
             done
         } >>"$OUT/info.txt"
+        if [ "$name" = com.android.conscrypt ] && [ -d "$dest/cacerts" ]; then
+            bundle "$dest/cacerts" "$version"
+        fi
     done
 fi
 

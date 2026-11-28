@@ -20,6 +20,19 @@ APEX, which is updated separately from the system image; the copy collected
 here is the one preinstalled in the image. The Wi-Fi APEX carries the Wi-Fi
 Alliance roots (`cacerts_wfa`) used for Passpoint.
 
+## Root store by Conscrypt version (`versions/`)
+
+The same workflow bundles the Conscrypt APEX's certificates into a single PEM
+file named after the APEX's version code:
+
+    versions/<APEX version>.pem     the roots shipped in that Conscrypt version
+    versions/latest.txt             the highest version collected so far
+
+A bundle is written the first time a version is seen and not touched again.
+Version codes increase with each Conscrypt release, but a new version does
+not necessarily have different roots. Images older than Android 14 have no
+roots in the APEX and add nothing here.
+
 Each certificate file is named by the hash of its subject, as on the device.
 
 `remotezip.py` reads the factory image with HTTP range requests, so only
