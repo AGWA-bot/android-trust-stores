@@ -23,6 +23,19 @@
         "security_patch": "2026-06-05",
         "first_seen": null
       }
+    },
+    {
+      "image": "shiba-cp2a.260705.006",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-cp2a.260705.006-factory-80ba1378.zip",
+      "description": "17.0.0 (CP2A.260705.006, Jul 2026)",
+      "timestamps": {
+        "built": "2026-06-15T04:54:53Z",
+        "factory_zip_created": "2026-07-06T20:05:07Z",
+        "uploaded": "2026-07-07T02:08:00Z",
+        "listed_month": "2026-07",
+        "security_patch": "2026-07-05",
+        "first_seen": null
+      }
     }
   ]
 }
