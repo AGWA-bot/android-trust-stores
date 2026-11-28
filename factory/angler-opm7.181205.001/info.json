@@ -1,0 +1,16 @@
+{
+  "image": "angler-opm7.181205.001",
+  "source": "https://dl.google.com/dl/android/aosp/angler-opm7.181205.001-factory-b75ce068.zip",
+  "description": "8.1.0 (OPM7.181205.001, Dec 2018)",
+  "fingerprint": "google/angler/angler:8.1.0/OPM7.181205.001/5080180:user/release-keys",
+  "android_version": "8.1.0",
+  "timestamps": {
+    "built": "2018-10-19T16:45:06Z",
+    "factory_zip_created": "2018-11-21T17:32:27Z",
+    "uploaded": "2023-02-28T19:00:35Z",
+    "listed_month": "2018-12",
+    "security_patch": "2018-12-05",
+    "first_seen": null
+  },
+  "conscrypt_version": null
+}
