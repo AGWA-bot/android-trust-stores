@@ -1,0 +1,16 @@
+{
+  "image": "cubs-cp4a.261105.040.d1",
+  "source": "https://dl.google.com/dl/android/aosp/cubs-cp4a.261105.040.d1-factory-0f422308.zip",
+  "description": "17.0.0 (CP4A.261105.040.D1, Nov 2026)",
+  "fingerprint": "google/generic_system_google/generic:17/CP4A.261105.040.D1/16731845:user/release-keys",
+  "android_version": "17",
+  "timestamps": {
+    "built": "2026-10-27T02:46:35Z",
+    "factory_zip_created": "2026-10-31T06:41:20Z",
+    "uploaded": "2026-11-02T05:38:00Z",
+    "listed_month": "2026-11",
+    "security_patch": "2026-11-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 373040320
+}
