@@ -1,0 +1,16 @@
+{
+  "image": "sailfish-qp1a.191005.007.a3",
+  "source": "https://dl.google.com/dl/android/aosp/sailfish-qp1a.191005.007.a3-factory-d4552659.zip",
+  "description": "10.0.0 (QP1A.191005.007.A3, Dec 2019)",
+  "fingerprint": "google/sailfish/sailfish:10/QP1A.191005.007.A3/5972272:user/release-keys",
+  "android_version": "10",
+  "timestamps": {
+    "built": "2019-10-28T23:33:13Z",
+    "factory_zip_created": "2019-11-27T00:31:23Z",
+    "uploaded": "2023-03-01T02:33:15Z",
+    "listed_month": "2019-12",
+    "security_patch": "2019-10-06",
+    "first_seen": null
+  },
+  "conscrypt_version": null
+}
