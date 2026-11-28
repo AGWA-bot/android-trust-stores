@@ -1,0 +1,20 @@
+Source: https://dl.google.com/dl/android/aosp/frankel-cp4a.261105.040.a1-factory-d7821c4c.zip
+Fingerprint: google/generic_system_google/generic:17/CP4A.261105.040.A1/16581829:user/release-keys
+Android version: 17
+Security patch: 2026-11-05
+Build date: Tue Oct 13 00:15:17 UTC 2026
+
+system:
+    etc/security/cacerts: 120 certificates
+
+system/apex/com.google.android.conscrypt.apex:
+    name: com.android.conscrypt
+    version: 373040320
+    sha256: 268b6718d740e81a6a91582243ec35672411f0403140bad35c23e582702d05d4
+    cacerts: 120 certificates
+
+system/apex/com.google.android.wifi.apex:
+    name: com.android.wifi
+    version: 373040320
+    sha256: 4cb1736163bd5f50e7db6cd27c5b16df6be81108adf0b987ba1ca3e35c958907
+    etc/security/cacerts_wfa: 3 certificates
