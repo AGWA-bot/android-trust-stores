@@ -1,0 +1,16 @@
+{
+  "image": "shiba-ap2a.240805.005",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-ap2a.240805.005-factory-47c02ead.zip",
+  "description": "14.0.0 (AP2A.240805.005, Aug 2024)",
+  "fingerprint": "google/shiba/shiba:14/AP2A.240805.005/12025142:user/release-keys",
+  "android_version": "14",
+  "timestamps": {
+    "built": "2024-06-27T19:17:12Z",
+    "factory_zip_created": "2024-07-22T20:01:50Z",
+    "uploaded": "2024-07-29T18:35:00Z",
+    "listed_month": "2024-08",
+    "security_patch": "2024-08-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 341310090
+}
