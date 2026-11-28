@@ -1,0 +1,16 @@
+{
+  "image": "shiba-ud1a.230803.022.a5",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-ud1a.230803.022.a5-factory-85c06d1d.zip",
+  "description": "14.0.0 (UD1A.230803.022.A5, Sep 2023, US Non Verizon/AT&T/T-Mobile carriers/CA/TW)",
+  "fingerprint": "google/shiba/shiba:14/UD1A.230803.022.A5/10741305:user/release-keys",
+  "android_version": "14",
+  "timestamps": {
+    "built": "2023-08-31T02:36:43Z",
+    "factory_zip_created": "2023-09-21T16:47:55Z",
+    "uploaded": "2023-09-21T19:13:06Z",
+    "listed_month": "2023-09",
+    "security_patch": "2023-09-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 340818112
+}
