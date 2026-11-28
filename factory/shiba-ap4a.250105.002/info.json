@@ -1,0 +1,16 @@
+{
+  "image": "shiba-ap4a.250105.002",
+  "source": "https://dl.google.com/dl/android/aosp/shiba-ap4a.250105.002-factory-fe54edcd.zip",
+  "description": "15.0.0 (AP4A.250105.002, Jan 2025)",
+  "fingerprint": "google/shiba/shiba:15/AP4A.250105.002/12701944:user/release-keys",
+  "android_version": "15",
+  "timestamps": {
+    "built": "2024-11-22T21:21:18Z",
+    "factory_zip_created": "2024-12-19T23:49:32Z",
+    "uploaded": "2024-12-20T05:38:48Z",
+    "listed_month": "2025-01",
+    "security_patch": "2025-01-05",
+    "first_seen": null
+  },
+  "conscrypt_version": 350820420
+}

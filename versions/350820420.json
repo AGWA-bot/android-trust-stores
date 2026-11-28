@@ -1,0 +1,28 @@
+{
+  "version": 350820420,
+  "certificates": 145,
+  "sha256": "9c2aef7bc9e3984c33d23d84f1d0a79f9b13137c520d40b48368adf2480158a4",
+  "timestamps": {
+    "built": "2024-11-22T21:21:18Z",
+    "factory_zip_created": "2024-12-19T23:49:32Z",
+    "uploaded": "2024-12-20T05:38:48Z",
+    "listed_month": "2025-01",
+    "security_patch": "2025-01-05",
+    "first_seen": null
+  },
+  "images": [
+    {
+      "image": "shiba-ap4a.250105.002",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-ap4a.250105.002-factory-fe54edcd.zip",
+      "description": "15.0.0 (AP4A.250105.002, Jan 2025)",
+      "timestamps": {
+        "built": "2024-11-22T21:21:18Z",
+        "factory_zip_created": "2024-12-19T23:49:32Z",
+        "uploaded": "2024-12-20T05:38:48Z",
+        "listed_month": "2025-01",
+        "security_patch": "2025-01-05",
+        "first_seen": null
+      }
+    }
+  ]
+}
