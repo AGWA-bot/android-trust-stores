@@ -7,8 +7,8 @@
 # certificate directory are collected too.
 #
 # The Conscrypt APEX's certificates are also bundled into
-# versions/<APEX version>.pem, and versions/latest.txt names the highest
-# version seen.
+# versions/<APEX version>.pem, and versions.py then rebuilds the index files
+# beside the bundles.
 #
 # usage: factory.sh FACTORY_IMAGE_URL
 set -euo pipefail
@@ -39,6 +39,8 @@ fs_prepare "$IMG"
 SYS=/system
 [ -n "$(fs_ls "$IMG" /system/etc/security/)" ] || SYS=
 
+# Keeps the date the image was first seen when extracting it again.
+[ ! -f "$OUT/info.json" ] || cp "$OUT/info.json" "$WORK/previous.json"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
@@ -46,6 +48,8 @@ fs_copy "$IMG" "$SYS/build.prop" "$WORK"
 prop() {
     grep -m1 "^$1=" "$WORK/build.prop" | cut -d= -f2- || true
 }
+
+python3 "$HERE/imageinfo.py" "$URL" "$WORK/build.prop" "$WORK/previous.json" >"$OUT/info.json"
 
 {
     echo "Source: $URL"
@@ -62,7 +66,8 @@ prop() {
 } >"$OUT/info.txt"
 
 # bundle DIR VERSION: writes the certificates in DIR to versions/VERSION.pem,
-# unless that version has been bundled before, and updates versions/latest.txt.
+# unless that version has been bundled before, and notes the version in the
+# image's info.json.
 bundle() {
     local dir=$1 version=$2 versions=$HERE/versions file
     mkdir -p "$versions"
@@ -75,7 +80,8 @@ bundle() {
     elif ! cmp -s "$WORK/bundle.pem" "$versions/$version.pem"; then
         echo "warning: this image's certificates differ from versions/$version.pem, which is left as it is" >&2
     fi
-    ls "$versions" | sed -n 's/\.pem$//p' | sort -n | tail -1 >"$versions/latest.txt"
+    jq --argjson version "$version" '.conscrypt_version = $version' "$OUT/info.json" >"$WORK/info.json"
+    mv "$WORK/info.json" "$OUT/info.json"
 }
 
 if [ -n "$(fs_ls "$IMG" "$SYS/apex/")" ]; then
@@ -105,6 +111,9 @@ if [ -n "$(fs_ls "$IMG" "$SYS/apex/")" ]; then
     done
 fi
 
+python3 "$HERE/versions.py"
+
 rm -rf "$WORK"
 echo
 cat "$OUT/info.txt"
+cat "$OUT/info.json"

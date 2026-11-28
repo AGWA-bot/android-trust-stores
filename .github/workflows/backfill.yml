@@ -1,0 +1,54 @@
+# Runs the extraction over a device's past factory images, one for each
+# month, leaving out those already collected.
+name: backfill-factory-images
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: Device codename
+        default: shiba
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-26.04
+    outputs:
+      urls: ${{ steps.list.outputs.urls }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: List the images to collect
+        id: list
+        env:
+          DEVICE: ${{ inputs.device }}
+        run: |
+          python3 listing.py monthly "$DEVICE" | while read -r url; do
+            label=$(basename "$url")
+            [ -f "factory/${label%%-factory-*}/info.json" ] || echo "$url"
+          done | tee urls.txt
+          echo "urls=$(jq -R -s -c 'split("\n") | map(select(. != ""))' urls.txt)" >> "$GITHUB_OUTPUT"
+  extract:
+    needs: list
+    if: needs.list.outputs.urls != '[]'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        url: ${{ fromJSON(needs.list.outputs.urls) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q erofs-utils android-sdk-libsparse-utils
+      - name: Extract trust stores
+        env:
+          URL: ${{ matrix.url }}
+        run: ./factory.sh "$URL"
+      - name: Commit
+        env:
+          URL: ${{ matrix.url }}
+        run: |
+          label=$(basename "$URL")
+          ./commit.sh "${label%%-factory-*}"

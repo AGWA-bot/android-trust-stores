@@ -15,6 +15,7 @@ makes an empty commit, which keeps GitHub from turning the schedule off for
 inactivity.
 
     info.txt                        build details, APEX versions, counts
+    info.json                       build details and timestamps
     system/etc/security/cacerts/    the system partition's root store
     apex/<apex file>/cacerts/       the root store in the Conscrypt APEX
     apex/<apex file>/...            certificate directories in other APEXes
@@ -30,6 +31,7 @@ The same workflow bundles the Conscrypt APEX's certificates into a single PEM
 file named after the APEX's version code:
 
     versions/<APEX version>.pem     the roots shipped in that Conscrypt version
+    versions/<APEX version>.json    the images it was found in, and their dates
     versions/latest.txt             the highest version collected so far
 
 They are published with GitHub Pages:
@@ -41,6 +43,21 @@ A bundle is written the first time a version is seen and not touched again.
 Version codes increase with each Conscrypt release, but a new version does
 not necessarily have different roots. Images older than Android 14 have no
 roots in the APEX and add nothing here.
+
+Google does not give the date an image was published, so the JSON files
+record every date that can be found: when the system was built, when the
+factory zip was made, when it was uploaded, the month it is listed under, the
+security patch level, and when the daily run first saw it (only for images
+that appeared after the daily run began). `imageinfo.py` describes each. In
+`versions/<APEX version>.json` the top-level `timestamps` are the earliest
+among the images with that version.
+
+Only Conscrypt versions preinstalled in a collected image appear here.
+Versions delivered solely as Google Play system updates do not.
+
+The `backfill-factory-images` workflow collects a device's past images, one
+for each month. The history here comes from the Pixel 8 (`shiba`), which
+launched with Android 14.
 
 Each certificate file is named by the hash of its subject, as on the device.
 

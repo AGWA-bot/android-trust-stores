@@ -32,15 +32,7 @@ jobs:
           FORCE: ${{ inputs.force }}
         run: |
           if [ -z "$URL" ]; then
-            # The cookie acknowledges the terms shown in front of the list.
-            URL=$(curl -fsS --retry 3 -b devsite_wall_acks=nexus-image-tos \
-                https://developers.google.com/android/images |
-              grep -o "https://dl\.google\.com/dl/android/aosp/$DEVICE-[a-z0-9.]*-factory-[0-9a-f]*\.zip" |
-              tail -1)
-          fi
-          if [ -z "$URL" ]; then
-            echo "No factory image listed for $DEVICE" >&2
-            exit 1
+            URL=$(python3 listing.py latest "$DEVICE")
           fi
           echo "$URL"
           label=$(basename "$URL")
@@ -49,7 +41,7 @@ jobs:
           echo "label=$label" >> "$GITHUB_OUTPUT"
           # Downloading and unpacking the image is nearly all of the work, so
           # do not repeat it for an image that is already here.
-          if [ -f "factory/$label/info.txt" ] && [ "$FORCE" != true ]; then
+          if [ -f "factory/$label/info.json" ] && [ "$FORCE" != true ]; then
             echo "$label has already been collected"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
@@ -70,31 +62,4 @@ jobs:
       - name: Commit
         env:
           LABEL: ${{ steps.find.outputs.label }}
-        run: |
-          git config user.name "AGWA-bot"
-          git config user.email "326252740+AGWA-bot@users.noreply.github.com"
-          mkdir -p versions
-          git add -A factory versions
-          if git diff --cached --quiet; then
-            # An empty commit, so that the repository stays active: GitHub
-            # turns off scheduled workflows in a repository after 60 days
-            # without activity.
-            git commit -q --allow-empty -m "Nothing new from $LABEL"
-          else
-            git commit -q -m "Add trust stores from $LABEL"
-          fi
-          # Other runs may push at the same time. Rebase onto their work,
-          # keeping a bundle that is already there over this run's, and work
-          # out the latest version again from the bundles now present.
-          for attempt in 1 2 3 4 5; do
-            git pull -q --rebase -X ours
-            ls versions | sed -n 's/\.pem$//p' | sort -n | tail -1 > versions/latest.txt
-            [ -s versions/latest.txt ] || rm versions/latest.txt
-            git add -A versions
-            git diff --cached --quiet || git commit -q -m "Update the latest Conscrypt version"
-            if git push; then
-              exit 0
-            fi
-            sleep $((attempt * 5))
-          done
-          exit 1
+        run: ./commit.sh "$LABEL"
