@@ -1,0 +1,20 @@
+Source: https://dl.google.com/dl/android/aosp/shiba-ap1a.240505.004-factory-3edfe714.zip
+Fingerprint: google/shiba/shiba:14/AP1A.240505.004/11583682:user/release-keys
+Android version: 14
+Security patch: 2024-05-05
+Build date: Fri Mar 15 18:27:26 UTC 2024
+
+system:
+    etc/security/cacerts: 135 certificates
+
+system/apex/com.google.android.conscrypt.apex:
+    name: com.android.conscrypt
+    version: 341310090
+    sha256: 32e90dd3ee6b25eda38a8ba6acf641f76f85260f8fa5bc4e8725eba83494c93d
+    cacerts: 134 certificates
+
+system/apex/com.google.android.wifi.apex:
+    name: com.android.wifi
+    version: 341310010
+    sha256: 2fef66f5eb8e974b1eb3418e3ba8194dae94b862a31ae82dbc72d86e15684ec3
+    etc/security/cacerts_wfa: 3 certificates
