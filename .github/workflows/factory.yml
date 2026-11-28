@@ -11,8 +11,6 @@ on:
         description: Factory image URL (overrides the device)
 permissions:
   contents: write
-# One at a time, so that runs do not race to update versions/latest.txt.
-concurrency: extract-factory-image
 jobs:
   extract:
     runs-on: ubuntu-24.04
@@ -64,6 +62,7 @@ jobs:
         run: |
           git config user.name "AGWA-bot"
           git config user.email "326252740+AGWA-bot@users.noreply.github.com"
+          mkdir -p versions
           git add -A factory versions
           if git diff --cached --quiet; then
             echo "Nothing new to commit"
@@ -71,5 +70,18 @@ jobs:
           fi
           label=$(basename "$URL")
           git commit -q -m "Add trust stores from ${label%%-factory-*}"
-          git pull -q --rebase
-          git push
+          # Other runs may push at the same time. Rebase onto their work,
+          # keeping a bundle that is already there over this run's, and work
+          # out the latest version again from the bundles now present.
+          for attempt in 1 2 3 4 5; do
+            git pull -q --rebase -X ours
+            ls versions | sed -n 's/\.pem$//p' | sort -n | tail -1 > versions/latest.txt
+            [ -s versions/latest.txt ] || rm versions/latest.txt
+            git add -A versions
+            git diff --cached --quiet || git commit -q -m "Update the latest Conscrypt version"
+            if git push; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          exit 1

@@ -64,7 +64,7 @@ prop() {
 # bundle DIR VERSION: writes the certificates in DIR to versions/VERSION.pem,
 # unless that version has been bundled before, and updates versions/latest.txt.
 bundle() {
-    local dir=$1 version=$2 versions=$HERE/versions file latest
+    local dir=$1 version=$2 versions=$HERE/versions file
     mkdir -p "$versions"
     # Only the certificates: the files also have a text dump of each one.
     for file in "$dir"/*; do
@@ -75,10 +75,7 @@ bundle() {
     elif ! cmp -s "$WORK/bundle.pem" "$versions/$version.pem"; then
         echo "warning: this image's certificates differ from versions/$version.pem, which is left as it is" >&2
     fi
-    latest=$(cat "$versions/latest.txt" 2>/dev/null || echo 0)
-    if [ "$version" -gt "$latest" ]; then
-        echo "$version" >"$versions/latest.txt"
-    fi
+    ls "$versions" | sed -n 's/\.pem$//p' | sort -n | tail -1 >"$versions/latest.txt"
 }
 
 if [ -n "$(fs_ls "$IMG" "$SYS/apex/")" ]; then
