@@ -1,0 +1,28 @@
+{
+  "version": 350820380,
+  "certificates": 145,
+  "sha256": "9c2aef7bc9e3984c33d23d84f1d0a79f9b13137c520d40b48368adf2480158a4",
+  "timestamps": {
+    "built": "2024-09-13T17:32:52Z",
+    "factory_zip_created": "2024-10-03T00:56:20Z",
+    "uploaded": "2024-10-03T22:19:00Z",
+    "listed_month": "2024-10",
+    "security_patch": "2024-10-05",
+    "first_seen": null
+  },
+  "images": [
+    {
+      "image": "shiba-ap3a.241005.015",
+      "source": "https://dl.google.com/dl/android/aosp/shiba-ap3a.241005.015-factory-8061edde.zip",
+      "description": "15.0.0 (AP3A.241005.015, Oct 2024)",
+      "timestamps": {
+        "built": "2024-09-13T17:32:52Z",
+        "factory_zip_created": "2024-10-03T00:56:20Z",
+        "uploaded": "2024-10-03T22:19:00Z",
+        "listed_month": "2024-10",
+        "security_patch": "2024-10-05",
+        "first_seen": null
+      }
+    }
+  ]
+}
