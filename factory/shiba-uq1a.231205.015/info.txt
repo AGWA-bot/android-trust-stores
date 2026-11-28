@@ -1,0 +1,21 @@
+Source: https://dl.google.com/dl/android/aosp/shiba-uq1a.231205.015-factory-ac56e72d.zip
+Fingerprint: google/shiba/shiba:14/UQ1A.231205.015/11084887:user/release-keys
+Android version: 14
+Security patch: 2023-12-05
+Build date: Fri Nov 10 23:12:36 UTC 2023
+
+system:
+    etc/security/cacerts: 134 certificates
+    etc/security/cacerts_google: 59 certificates
+
+system/apex/com.google.android.conscrypt.apex:
+    name: com.android.conscrypt
+    version: 340818112
+    sha256: 543040034bb10ae4c4275a687e5750711a0cc150615b9f8046a3322a9702c596
+    cacerts: 134 certificates
+
+system/apex/com.google.android.wifi.apex:
+    name: com.android.wifi
+    version: 340818110
+    sha256: 322e1d2e8cb1216bf46cfc2ea2ab9b7a6a9915ac3e46d85a1331f45cc4e4783b
+    etc/security/cacerts_wfa: 3 certificates
